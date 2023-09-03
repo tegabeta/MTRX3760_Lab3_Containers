@@ -21,17 +21,25 @@ std::string COccupancyMapVector::GetNameOfApproach()
 };
 
 void COccupancyMapVector::AddOccupiedLocation(std::pair<int,int> aLocation)
-{
-    // Add the occupied location to the vector
-    mOccupiedLocations.push_back( aLocation ); 
+{   
+    // Extract x and y coordinates from the location
+    int x = aLocation.first;
+    int y = aLocation.second;
+
+    // Push the occupied location vector onto the main vector
+    mOccupiedLocations.push_back( {x, y} ); 
 };
 
 bool COccupancyMapVector::CheckIsOccupied( std::pair<int,int> aLocation )
 {   
+    // Extract x and y coordinates from the location
+    int x = aLocation.first;
+    int y = aLocation.second;
+
     // Check each element of the mOccupiedLocations array
     for (int i = 0; i < mOccupiedLocations.size(); ++i)
     {
-        if (mOccupiedLocations[i] == aLocation)
+        if ( mOccupiedLocations[i][0] == x && mOccupiedLocations[i][1] == y )
         {
             return true; // Location is marked as occupied
         }

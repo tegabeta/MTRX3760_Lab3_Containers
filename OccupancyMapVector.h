@@ -31,10 +31,10 @@ class COccupancyMapVector: public COccupancyMapBase
 
   private:
     //--Data------------------------------------------------------------------------------------------------
-    std::vector<std::pair<int,int>> mOccupiedLocations; // 2D vector to store occupied locations
+    std::vector<std::vector<int>> mOccupiedLocations; // 2D vector to store occupied locations
     
     //--Helper Functions------------------------------------------------------------------------------------
-    
+
 };
 
 #endif // _OCCUPANCYMAPVECTOR_H
