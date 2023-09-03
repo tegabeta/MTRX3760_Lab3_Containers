@@ -23,10 +23,9 @@ std::string COccupancyMapSet::GetNameOfApproach()
 void COccupancyMapSet::AddOccupiedLocation(std::pair<int,int> aLocation)
 {
     mOccupiedLocations.insert( aLocation );
-
 };
 
 bool COccupancyMapSet::CheckIsOccupied( std::pair<int,int> aLocation )
 {
-
+    return mOccupiedLocations.find( aLocation ) != mOccupiedLocations.end();
 };
