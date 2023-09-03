@@ -17,7 +17,7 @@
 // Vector class for an occupancy map
 std::string COccupancyMapSet::GetNameOfApproach()
 {
-
+    return "Set-Based Approach";
 };
 
 void COccupancyMapSet::AddOccupiedLocation(std::pair<int,int> Location)
@@ -27,5 +27,5 @@ void COccupancyMapSet::AddOccupiedLocation(std::pair<int,int> Location)
 
 bool COccupancyMapSet::CheckIsOccupied( std::pair<int,int> Location )
 {
-    
+
 };
