@@ -43,10 +43,10 @@ class COccupancyMapBase
     virtual std::string GetNameOfApproach() = 0;
 
     // Add a location observed to be occupied to the map
-    virtual void AddOccupiedLocation(std::pair<int,int> Location) = 0;
+    virtual void AddOccupiedLocation(std::pair<int,int> aLocation) = 0;
     
     // Check if a location is occupied
-    virtual bool CheckIsOccupied( std::pair<int,int> Location ) = 0;
+    virtual bool CheckIsOccupied( std::pair<int,int> aLocation ) = 0;
         
     //---Evaluation-----------------------------------------------------------------------------------------
     // Evaluate the performance of an occupancy map.
@@ -55,7 +55,7 @@ class COccupancyMapBase
     // then validated via the derived class CheckIsOccupied function.
     // If any unexpected results are found, these are output to std::cout.
     // The whole process is timed, and the timing results printed to std::cout.
-    void EvalPerformance( std::string ObservationsFName, std::string NotObservedFName );
+    void EvalPerformance( std::string aObservationsFName, std::string aNotObservedFName );
     
 
   private:
@@ -64,7 +64,7 @@ class COccupancyMapBase
     std::vector<std::pair<int,int>> mNotObservedPoints; // A set of test points that don't correspond to observations
    
     //--Helper Functions------------------------------------------------------------------------------------
-    void PopulateForEval( std::string ObservationsFName, std::string NotObservedFName );   // load a file of test points for testing
+    void PopulateForEval( std::string aObservationsFName, std::string aNotObservedFName );   // load a file of test points for testing
     double FindTotRuntime();                     // validate and time a derived-class map, returns runtime in ms
 };
 

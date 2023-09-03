@@ -14,13 +14,13 @@
 #include <fstream>        // ifstream
 
 //--Load up a file and populate the map for testing-------------------------------------------------------
-void COccupancyMapBase::PopulateForEval( std::string ObservationsFName, std::string NotObservedFName )
+void COccupancyMapBase::PopulateForEval( std::string aObservationsFName, std::string aNotObservedFName )
 {
   // Load the test points corresponding to observed occupied points in space
   // Note these go both into the base class record of points for testing, and into the map being evaluated
   {
-    std::cout << "Loading the file of observations... " << ObservationsFName << std::endl;
-    std::ifstream InFile( ObservationsFName );
+    std::cout << "Loading the file of observations... " << aObservationsFName << std::endl;
+    std::ifstream InFile( aObservationsFName );
     std::pair<int,int> ReadVal;  
       
     while( InFile.good() )
@@ -43,8 +43,8 @@ void COccupancyMapBase::PopulateForEval( std::string ObservationsFName, std::str
   // Load the test points corresponding to free space
   // Note these go only into the base class record of points for testing, not the map being evaluated
   {
-    std::cout << "Loading the file of test points that don't correspond to observations... " << NotObservedFName << std::endl;
-    std::ifstream InFile( NotObservedFName );
+    std::cout << "Loading the file of test points that don't correspond to observations... " << aNotObservedFName << std::endl;
+    std::ifstream InFile( aNotObservedFName );
     std::pair<int,int> ReadVal;  
       
     while( InFile.good() )
@@ -66,14 +66,14 @@ void COccupancyMapBase::PopulateForEval( std::string ObservationsFName, std::str
 }
 
 //--Evaluate the performance of the derived class-----------------------------------------------------------
-void COccupancyMapBase::EvalPerformance( std::string ObservationsFName, std::string NotObservedFName )
+void COccupancyMapBase::EvalPerformance( std::string aObservationsFName, std::string aNotObservedFName )
 {
   std::cout << "Evaluating " << GetNameOfApproach() << " using test points from " 
-            << ObservationsFName << " and " << NotObservedFName 
+            << aObservationsFName << " and " << aNotObservedFName 
             << std::endl;
       
   // Populate the map
-  PopulateForEval( ObservationsFName, NotObservedFName );
+  PopulateForEval( aObservationsFName, aNotObservedFName );
   
   // Evaluate
   double MeanRuntime = FindTotRuntime();

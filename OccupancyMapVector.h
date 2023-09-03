@@ -22,21 +22,19 @@ class COccupancyMapVector: public COccupancyMapBase
     std::string GetNameOfApproach();
 
     // Add a location observed to be occupied to the map
-    void AddOccupiedLocation(std::pair<int,int> Location);
+    void AddOccupiedLocation(std::pair<int,int> aLocation);
     
     // Check if a location is occupied
-    bool CheckIsOccupied( std::pair<int,int> Location );
+    bool CheckIsOccupied( std::pair<int,int> aLocation );
         
     //---Evaluation-----------------------------------------------------------------------------------------
 
   private:
     //--Data------------------------------------------------------------------------------------------------
-    std::vector<std::pair<int,int>> occupiedLocations; // 2D vector to store occupied locations
+    std::vector<std::pair<int,int>> mOccupiedLocations; // 2D vector to store occupied locations
     
     //--Helper Functions------------------------------------------------------------------------------------
     
 };
-
-
 
 #endif // _OCCUPANCYMAPVECTOR_H

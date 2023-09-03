@@ -23,16 +23,16 @@ class COccupancyMapSet: public COccupancyMapBase
     std::string GetNameOfApproach();
 
     // Add a location observed to be occupied to the map
-    void AddOccupiedLocation(std::pair<int,int> Location);
+    void AddOccupiedLocation(std::pair<int,int> aLocation);
     
     // Check if a location is occupied
-    bool CheckIsOccupied( std::pair<int,int> Location );
+    bool CheckIsOccupied( std::pair<int,int> aLocation );
         
     //---Evaluation-----------------------------------------------------------------------------------------
 
   private:
     //--Data------------------------------------------------------------------------------------------------
-	  std::set<std::pair<int, int>> occupiedLocations; // Data structure to store occupied locations   
+	  std::set<std::pair<int, int>> mOccupiedLocations; // Data structure to store occupied locations   
     //--Helper Functions------------------------------------------------------------------------------------
 };
 

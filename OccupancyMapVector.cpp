@@ -20,12 +20,12 @@ std::string COccupancyMapVector::GetNameOfApproach()
     return "Vector-Based Approach";
 };
 
-void COccupancyMapVector::AddOccupiedLocation(std::pair<int,int> Location)
+void COccupancyMapVector::AddOccupiedLocation(std::pair<int,int> aLocation)
 {
 
 };
 
-bool COccupancyMapVector::CheckIsOccupied( std::pair<int,int> Location )
+bool COccupancyMapVector::CheckIsOccupied( std::pair<int,int> aLocation )
 {   
 
 };
