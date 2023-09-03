@@ -28,6 +28,14 @@ void COccupancyMapVector::AddOccupiedLocation(std::pair<int,int> aLocation)
 
 bool COccupancyMapVector::CheckIsOccupied( std::pair<int,int> aLocation )
 {   
-
+    // Check each element of the mOccupiedLocations array
+    for (int i = 0; i < mOccupiedLocations.size(); ++i)
+    {
+        if (mOccupiedLocations[i] == aLocation)
+        {
+            return true; // Location is marked as occupied
+        }
+    }
+    return false; // Location is not marked as occupied
 };
 
