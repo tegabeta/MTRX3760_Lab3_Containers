@@ -22,6 +22,7 @@ std::string COccupancyMapSet::GetNameOfApproach()
 
 void COccupancyMapSet::AddOccupiedLocation(std::pair<int,int> aLocation)
 {
+    mOccupiedLocations.insert( aLocation );
 
 };
 
